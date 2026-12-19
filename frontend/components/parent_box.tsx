@@ -1,15 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import MemberBox from './member_box';
+import MemberBox, { MemberBoxProps } from './member_box';
 import { Box, Typography, Grid } from '@mui/material';
-
-type MemberBoxProps = {
-  name: string;
-  imgSrc: string;
-  InstaID: string;
-  linkedinLink: string;
-  githubLink: string;
-  position: string;
-};
 
 type ParentBoxProps = {
   title: string;

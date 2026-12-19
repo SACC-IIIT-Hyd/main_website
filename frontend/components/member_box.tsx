@@ -9,16 +9,18 @@ import {
 
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
-import { InstagramLogoIcon } from "@radix-ui/react-icons";
+import InstagramIcon from "@mui/icons-material/Instagram";
 
-type MemberBoxProps = {
+export type MemberBoxProps = {
   name: string;
   imgSrc: string;
-  InstaID: string;
-  linkedinLink: string;
-  githubLink: string;
+  InstaID?: string;
+  linkedinLink?: string;
+  githubLink?: string;
   position: string;
 };
+
+const hasLink = (url?: string): url is string => Boolean(url && url.trim() !== "");
 
 const MemberBox: React.FC<MemberBoxProps> = ({
   name,
@@ -30,6 +32,12 @@ const MemberBox: React.FC<MemberBoxProps> = ({
 }) => {
   const theme = useTheme();
   const isPhone = useMediaQuery(theme.breakpoints.down("sm"));
+
+  const socialLinks = [
+    { href: githubLink, icon: <GitHubIcon fontSize="small" />, label: "GitHub" },
+    { href: InstaID, icon: <InstagramIcon fontSize="small" />, label: "Instagram" },
+    { href: linkedinLink, icon: <LinkedInIcon fontSize="small" />, label: "LinkedIn" },
+  ];
 
   return (
     <Box
@@ -140,8 +148,9 @@ const MemberBox: React.FC<MemberBoxProps> = ({
         sx={{
           display: "flex",
           justifyContent: "center",
+          alignItems: "center",
           gap: "1rem",
-          "& a": {
+          "& .MuiIconButton-root": {
             color: "#b9a6b2",
             backgroundColor: "rgba(185, 166, 178, 0.1)",
             borderRadius: "50%",
@@ -151,25 +160,47 @@ const MemberBox: React.FC<MemberBoxProps> = ({
             justifyContent: "center",
             transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
             border: "1px solid rgba(185, 166, 178, 0.2)",
-            "&:hover": {
+            "&:hover:not(.Mui-disabled)": {
               color: "#F87272",
               backgroundColor: "rgba(248, 114, 114, 0.15)",
               borderColor: "rgba(248, 114, 114, 0.5)",
               transform: "translateY(-3px) scale(1.15)",
               boxShadow: "0px 6px 16px rgba(248, 114, 114, 0.3)",
             },
+            "&.Mui-disabled": {
+              opacity: 0.25,
+              color: "#b9a6b2",
+              backgroundColor: "rgba(185, 166, 178, 0.05)",
+              borderColor: "rgba(185, 166, 178, 0.1)",
+            },
           },
         }}
       >
-        <IconButton href={githubLink} color="inherit" size="small">
-          <GitHubIcon fontSize="small" />
-        </IconButton>
-        <IconButton href={InstaID} color="inherit" size="small">
-          <InstagramLogoIcon />
-        </IconButton>
-        <IconButton href={linkedinLink} color="inherit" size="small">
-          <LinkedInIcon fontSize="small" />
-        </IconButton>
+        {socialLinks.map(({ href, icon, label }) =>
+          hasLink(href) ? (
+            <IconButton
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              color="inherit"
+              size="small"
+            >
+              {icon}
+            </IconButton>
+          ) : (
+            <IconButton
+              key={label}
+              disabled
+              aria-label={label}
+              color="inherit"
+              size="small"
+            >
+              {icon}
+            </IconButton>
+          )
+        )}
       </Box>
     </Box>
   );
